@@ -1,0 +1,2954 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "EPiServer.ContentDeliveryApi",
+        "version": "v2_21_0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:65349/"
+        }
+    ],
+    "paths": {
+        "/api/episerver/v2.0/carts/{cartId}": {
+            "get": {
+                "tags": [
+                    "CartApi"
+                ],
+                "summary": "Gets a cart.",
+                "operationId": "CartApi_Get",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "in": "path",
+                        "description": "The cart id.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "CartApi"
+                ],
+                "summary": "Updates an existing cart or creates new cart as per provided model.",
+                "operationId": "CartApi_Put",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "in": "path",
+                        "description": "The cart id.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "The cart model.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        },
+                        "text/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    }
+                },
+                "x-codegen-request-body-name": "model"
+            },
+            "delete": {
+                "tags": [
+                    "CartApi"
+                ],
+                "summary": "Deletes a cart as per given cartId",
+                "operationId": "CartApi_Delete",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "in": "path",
+                        "description": "The unique cart id.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "NoContent",
+                        "content": {}
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/carts": {
+            "post": {
+                "tags": [
+                    "CartApi"
+                ],
+                "summary": "Creates new cart as per provided model.",
+                "operationId": "CartApi_Post",
+                "requestBody": {
+                    "description": "The cart model.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        },
+                        "text/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CartApiModel"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CartApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    }
+                },
+                "x-codegen-request-body-name": "model"
+            }
+        },
+        "/api/episerver/v2.0/carts/{cartId}/converttoorder": {
+            "post": {
+                "tags": [
+                    "CartApi"
+                ],
+                "summary": "Creates an order, returns an order model and location for the resource created in the header.",
+                "operationId": "CartApi_ConvertToOrder",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "in": "path",
+                        "description": "The cart id.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/carts/{cartId}/preparecheckout": {
+            "post": {
+                "tags": [
+                    "CartApi"
+                ],
+                "summary": "Validates cart and returns information related to cart totals, validation messages.",
+                "operationId": "CartApi_PrepareCheckout",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "in": "path",
+                        "description": "The cart id.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CheckoutApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CheckoutApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CheckoutApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CheckoutApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/content/{contentReference}": {
+            "get": {
+                "tags": [
+                    "ContentApi"
+                ],
+                "summary": "Get content by given content reference and language",
+                "operationId": "ContentApi_Get",
+                "parameters": [
+                    {
+                        "name": "contentReference",
+                        "in": "path",
+                        "description": "Content reference to retrieve data",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "expand",
+                        "in": "query",
+                        "description": "List of properties needed to be expanded. The list is separated by comma",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "select",
+                        "in": "query",
+                        "description": "List of properties needed to be returned. The list is separated by comma. Default are all properties returned",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/content/{contentGuid}": {
+            "get": {
+                "tags": [
+                    "ContentApi"
+                ],
+                "summary": "Get content by given content GUID and language",
+                "operationId": "ContentApi_GetContent",
+                "parameters": [
+                    {
+                        "name": "contentGuid",
+                        "in": "path",
+                        "description": "ContentGuid of the content to retrieve data",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "expand",
+                        "in": "query",
+                        "description": "List of properties needed to be expanded. The list is separated by comma",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "select",
+                        "in": "query",
+                        "description": "List of properties needed to be returned. The list is separated by comma. Default are all properties returned",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContentApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/content/{contentReference}/children": {
+            "get": {
+                "tags": [
+                    "ContentApi"
+                ],
+                "summary": "Get the children of the content item with given language",
+                "operationId": "ContentApi_GetChildren",
+                "parameters": [
+                    {
+                        "name": "contentReference",
+                        "in": "path",
+                        "description": "Parent's content reference",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "expand",
+                        "in": "query",
+                        "description": "List of properties needed to be expanded. The list is separated by comma",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "top",
+                        "in": "query",
+                        "description": "The max number of children to return.",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "select",
+                        "in": "query",
+                        "description": "List of properties needed to be returned. The list is separated by comma. Default are all properties returned",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "x-epi-continuation",
+                        "in": "header",
+                        "description": "A token identifying a position to continue from a previously paged response.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/content/{contentGuid}/children": {
+            "get": {
+                "tags": [
+                    "ContentApi"
+                ],
+                "summary": "Preview API: Get the children of the content item with given language",
+                "operationId": "ContentApi_GetChildrenByGuid",
+                "parameters": [
+                    {
+                        "name": "contentGuid",
+                        "in": "path",
+                        "description": "Parent's guid based reference",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "expand",
+                        "in": "query",
+                        "description": "List of properties needed to be expanded. The list is separated by comma",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "select",
+                        "in": "query",
+                        "description": "List of properties needed to be returned. The list is separated by comma. Default are all properties returned",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "top",
+                        "in": "query",
+                        "description": "The max number of children to return. Default value is 100 and that is also maximum value",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "x-epi-continuation",
+                        "in": "header",
+                        "description": "A token identifying a position to continue from a previously paged response.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/IContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/IContentApiModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/IContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/IContentApiModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/content/{contentReference}/ancestors": {
+            "get": {
+                "tags": [
+                    "ContentApi"
+                ],
+                "summary": "Get the ancestors of the content item with given language",
+                "operationId": "ContentApi_GetAncestors",
+                "parameters": [
+                    {
+                        "name": "contentReference",
+                        "in": "path",
+                        "description": "Content reference to retrieve ancestor",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "expand",
+                        "in": "query",
+                        "description": "List of properties needed to be expanded. The list is separated by comma",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "select",
+                        "in": "query",
+                        "description": "List of properties needed to be returned. The list is separated by comma. Default are all properties returned",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/content/{contentGuid}/ancestors": {
+            "get": {
+                "tags": [
+                    "ContentApi"
+                ],
+                "summary": "Get the ancestors of the content item with given language",
+                "operationId": "ContentApi_GetAncestorsByGuid",
+                "parameters": [
+                    {
+                        "name": "contentGuid",
+                        "in": "path",
+                        "description": "Content guid based reference to retrieve ancestor",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "expand",
+                        "in": "query",
+                        "description": "List of properties needed to be expanded. The list is separated by comma",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "select",
+                        "in": "query",
+                        "description": "List of properties needed to be returned. The list is separated by comma. Default are all properties returned",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/content": {
+            "get": {
+                "tags": [
+                    "ContentApi"
+                ],
+                "summary": "Get content by given content url or by list of GUID/Reference with given language",
+                "description": "If {matchExact}\"/&gt; is set to false then it will route to the \"nearest\" content. Remaining segments are ignored. The url for the returned content can be\r\nused to determine if segments where ignored.\r\nOnly use contentUrl or guids/references for seperate request. Use contentUrl for get content by url and guids for get content by list of GUID/Reference.",
+                "operationId": "ContentApi_QueryContent",
+                "parameters": [
+                    {
+                        "name": "contentUrl",
+                        "in": "query",
+                        "description": "The absolute url to the content",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "guids",
+                        "in": "query",
+                        "description": "List of GUID seperated by ','",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "references",
+                        "in": "query",
+                        "description": "List of ContentReference seperated by ','",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "expand",
+                        "in": "query",
+                        "description": "List of properties needed to be expanded. The list is separated by comma",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "select",
+                        "in": "query",
+                        "description": "List of properties needed to be returned. The list is separated by comma. Default are all properties returned",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "matchExact",
+                        "in": "query",
+                        "description": "Specifies if the specified {contentUrl} should match url of the content exactly, that is no additional segments are allowed.",
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContentApiModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/search/content": {
+            "get": {
+                "tags": [
+                    "ContentApiSearch"
+                ],
+                "summary": "Search contents based on criteria",
+                "operationId": "ContentApiSearch_Search",
+                "parameters": [
+                    {
+                        "name": "languages",
+                        "in": "query",
+                        "required": true,
+                        "style": "form",
+                        "explode": true,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "Specify a filter string to be applied to the search. Filter strings utilize OData v4 filter syntax",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "orderby",
+                        "in": "query",
+                        "description": "Specify an orderby string to be applied to the search. Orderby strings utilize OData v4 sort syntax",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "query",
+                        "in": "query",
+                        "description": "Free text search to filter content. Supports query string syntax for searching in individual fields",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "skip",
+                        "in": "query",
+                        "description": "Specify number of items to skip in returned search results (used for pagination)",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "top",
+                        "in": "query",
+                        "description": "Specify number of items to return in search results (used for pagination)",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "personalize",
+                        "in": "query",
+                        "description": "Determines if returned content will be personalized (via the Visitor Group system) when returned. By default, content will be fetched in the context of an anonymous user.",
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "expand",
+                        "in": "query",
+                        "description": "Comma-separated list of reference properties (Content References, Content Areas) which should have their content fetched in the response. Passing ' * ' will load content in all reference properties in the return.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchResponse"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchResponse"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchResponse"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/inventory": {
+            "get": {
+                "tags": [
+                    "InventoryApi"
+                ],
+                "summary": "Gets sku inventory information.",
+                "operationId": "InventoryApi_Get",
+                "parameters": [
+                    {
+                        "name": "contentId",
+                        "in": "query",
+                        "description": "The content id.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/InventoryApiModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/InventoryApiModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/InventoryApiModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/InventoryApiModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/markets/{id}": {
+            "get": {
+                "tags": [
+                    "MarketApi"
+                ],
+                "summary": "Gets a single market.",
+                "operationId": "MarketApi_Get",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "The market id.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MarketApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MarketApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MarketApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MarketApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/markets": {
+            "get": {
+                "tags": [
+                    "MarketApi"
+                ],
+                "summary": "Gets all markets.",
+                "operationId": "MarketApi_GetAll",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/MarketApiModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/MarketApiModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/MarketApiModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/MarketApiModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/orders": {
+            "post": {
+                "tags": [
+                    "OrderApi"
+                ],
+                "summary": "Creates new order as per provided model.",
+                "operationId": "OrderApi_Post",
+                "requestBody": {
+                    "description": "The order model.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderInputModel"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderInputModel"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderInputModel"
+                            }
+                        },
+                        "text/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderInputModel"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderInputModel"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    }
+                },
+                "x-codegen-request-body-name": "model"
+            }
+        },
+        "/api/episerver/v2.0/orders/{orderNumber}": {
+            "get": {
+                "tags": [
+                    "OrderApi"
+                ],
+                "summary": "Gets a order.",
+                "operationId": "OrderApi_Get",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "in": "path",
+                        "description": "The order number.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/pricing": {
+            "get": {
+                "tags": [
+                    "PricingApi"
+                ],
+                "summary": "Gets sku price information.",
+                "operationId": "PricingApi_GetPricings",
+                "parameters": [
+                    {
+                        "name": "contentIds",
+                        "in": "query",
+                        "description": "The content ids.",
+                        "required": true,
+                        "style": "form",
+                        "explode": true,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "format": "uuid"
+                            }
+                        }
+                    },
+                    {
+                        "name": "marketId",
+                        "in": "query",
+                        "description": "The market id.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "currencyCode",
+                        "in": "query",
+                        "description": "The currency code.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/PricingApiModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/PricingApiModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/PricingApiModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/PricingApiModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v3/site": {
+            "get": {
+                "tags": [
+                    "SiteDefinitionApi"
+                ],
+                "summary": "Get SiteDefinitionModel of current request",
+                "operationId": "SiteDefinitionApi_Get",
+                "parameters": [
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteDefinitionModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteDefinitionModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteDefinitionModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteDefinitionModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/site": {
+            "get": {
+                "tags": [
+                    "SiteDefinitionApi"
+                ],
+                "summary": "Get SiteDefinitionModel of current request",
+                "operationId": "SiteDefinitionApi_GetByGuid",
+                "parameters": [
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteDefinitionModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteDefinitionModel"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteDefinitionModel"
+                                    }
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteDefinitionModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        },
+        "/api/episerver/v3/site/{id}": {
+            "get": {
+                "tags": [
+                    "SiteDefinitionApi"
+                ],
+                "operationId": "SiteDefinitionApi_GetByIdv3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteDefinitionModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteDefinitionModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteDefinitionModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteDefinitionModel"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/site/{id}": {
+            "get": {
+                "tags": [
+                    "SiteDefinitionApi"
+                ],
+                "operationId": "SiteDefinitionApi_GetById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "Accept-Language",
+                        "in": "header",
+                        "description": "Determines in which language the content should be retrieved. Example: 'en' or 'sv'",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "description": "It should be in the format 'Bearer your_token', where 'your_token' is the token provided after authorization to access API. Note that there should be a space between 'Bearer' and 'your_token'.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteDefinitionModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteDefinitionModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteDefinitionModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteDefinitionModel"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/episerver/v2.0/warehouse/{warehouseCode}": {
+            "get": {
+                "tags": [
+                    "WarehouseApi"
+                ],
+                "summary": "Gets warehouse by code.",
+                "operationId": "WarehouseApi_Get",
+                "parameters": [
+                    {
+                        "name": "warehouseCode",
+                        "in": "path",
+                        "description": "The warehouse code.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WarehouseApiModel"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WarehouseApiModel"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WarehouseApiModel"
+                                }
+                            },
+                            "text/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WarehouseApiModel"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {}
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {}
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {}
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "CartApiModel": {
+                "required": [
+                    "Currency",
+                    "Market",
+                    "Name"
+                ],
+                "type": "object",
+                "properties": {
+                    "Id": {
+                        "type": "string",
+                        "description": "The cart id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "Name": {
+                        "type": "string",
+                        "description": "The cart name."
+                    },
+                    "CustomerId": {
+                        "type": "string",
+                        "description": "The customer the cart belongs to.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "Market": {
+                        "type": "string",
+                        "description": "The market in which the cart is valid."
+                    },
+                    "Currency": {
+                        "type": "string",
+                        "description": "The currency of the market in which the cart is valid."
+                    },
+                    "LastUpdated": {
+                        "type": "string",
+                        "description": "The last updated timestamp.",
+                        "format": "date-time"
+                    },
+                    "Shipments": {
+                        "type": "array",
+                        "description": "The shipments.",
+                        "items": {
+                            "$ref": "#/components/schemas/ShipmentModel"
+                        }
+                    },
+                    "CouponCodes": {
+                        "type": "array",
+                        "description": "The coupon codes.",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "description": "Represents a cart."
+            },
+            "ShipmentModel": {
+                "type": "object",
+                "properties": {
+                    "Id": {
+                        "type": "string",
+                        "description": "The shipping id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "ShippingAddress": {
+                        "$ref": "#/components/schemas/AddressModel"
+                    },
+                    "ShippingMethodId": {
+                        "type": "string",
+                        "description": "The shipping method id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "LineItems": {
+                        "type": "array",
+                        "description": "the line items that belong to the cart.",
+                        "items": {
+                            "$ref": "#/components/schemas/LineItemModel"
+                        }
+                    }
+                }
+            },
+            "AddressModel": {
+                "type": "object",
+                "properties": {
+                    "FirstName": {
+                        "type": "string",
+                        "description": "The first name."
+                    },
+                    "LastName": {
+                        "type": "string",
+                        "description": "The last name."
+                    },
+                    "Line1": {
+                        "type": "string",
+                        "description": "The line1."
+                    },
+                    "Line2": {
+                        "type": "string",
+                        "description": "The line2."
+                    },
+                    "City": {
+                        "type": "string",
+                        "description": "The city."
+                    },
+                    "CountryName": {
+                        "type": "string",
+                        "description": "The country name."
+                    },
+                    "PostalCode": {
+                        "type": "string",
+                        "description": "The postal code"
+                    },
+                    "RegionName": {
+                        "type": "string",
+                        "description": "The region name/state"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "description": "The email."
+                    },
+                    "PhoneNumber": {
+                        "type": "string",
+                        "description": "The phone number."
+                    }
+                },
+                "description": "Represents a customer address\r\ntodo: associate with commerce customers via business foundation?\r\ntodo: add more properties."
+            },
+            "LineItemModel": {
+                "required": [
+                    "Quantity"
+                ],
+                "type": "object",
+                "properties": {
+                    "Id": {
+                        "type": "string",
+                        "description": "The line item id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "ContentId": {
+                        "type": "string",
+                        "description": "The content id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "Code": {
+                        "type": "string",
+                        "description": "The sku code."
+                    },
+                    "PlacedPrice": {
+                        "type": "number",
+                        "description": "The placed price.",
+                        "format": "decimal"
+                    },
+                    "Quantity": {
+                        "type": "number",
+                        "description": "The quantity.",
+                        "format": "decimal"
+                    },
+                    "DisplayName": {
+                        "type": "string",
+                        "description": "The display name."
+                    },
+                    "IsGift": {
+                        "type": "boolean",
+                        "description": "Indicates whether the line item is a gift item."
+                    }
+                },
+                "description": "Represents a line item."
+            },
+            "OrderApiModel": {
+                "type": "object",
+                "properties": {
+                    "OrderNumber": {
+                        "type": "string",
+                        "description": "The order number."
+                    },
+                    "CustomerId": {
+                        "type": "string",
+                        "description": "The customer the order belongs to.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "Market": {
+                        "type": "string",
+                        "description": "The market in which the order was placed."
+                    },
+                    "Currency": {
+                        "type": "string",
+                        "description": "The currency of the market in which the order was placed."
+                    },
+                    "Shipments": {
+                        "type": "array",
+                        "description": "The shipments of the order.",
+                        "items": {
+                            "$ref": "#/components/schemas/ShipmentModel"
+                        }
+                    },
+                    "Totals": {
+                        "$ref": "#/components/schemas/TotalsModel"
+                    }
+                },
+                "description": "Represents a purchase order."
+            },
+            "TotalsModel": {
+                "type": "object",
+                "properties": {
+                    "Total": {
+                        "type": "number",
+                        "description": "The total.",
+                        "format": "decimal"
+                    },
+                    "SubTotal": {
+                        "type": "number",
+                        "description": "The subtotal.",
+                        "format": "decimal"
+                    },
+                    "ShippingTotal": {
+                        "type": "number",
+                        "description": "The shipping total.",
+                        "format": "decimal"
+                    },
+                    "HandlingTotal": {
+                        "type": "number",
+                        "description": "The handling total.",
+                        "format": "decimal"
+                    },
+                    "TaxTotal": {
+                        "type": "number",
+                        "description": "The tax total.",
+                        "format": "decimal"
+                    },
+                    "DiscountTotal": {
+                        "type": "number",
+                        "description": "The order form discount total.",
+                        "format": "decimal"
+                    },
+                    "ShippingTotals": {
+                        "type": "array",
+                        "description": "The shipping totals.",
+                        "items": {
+                            "$ref": "#/components/schemas/ShippingTotalsModel"
+                        }
+                    }
+                },
+                "description": "Represents cart totals."
+            },
+            "ShippingTotalsModel": {
+                "type": "object",
+                "properties": {
+                    "ShipmentId": {
+                        "type": "string",
+                        "description": "The shipping id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "ShippingCost": {
+                        "type": "number",
+                        "description": "The shipping cost.",
+                        "format": "decimal"
+                    },
+                    "ShippingTax": {
+                        "type": "number",
+                        "description": "The shipping tax.",
+                        "format": "decimal"
+                    },
+                    "ItemsTotal": {
+                        "type": "number",
+                        "description": "The extended price total for the line items in the shipment.",
+                        "format": "decimal"
+                    },
+                    "LineItemPrices": {
+                        "type": "array",
+                        "description": "The line item prices.",
+                        "items": {
+                            "$ref": "#/components/schemas/LineItemPricesModel"
+                        }
+                    }
+                }
+            },
+            "LineItemPricesModel": {
+                "type": "object",
+                "properties": {
+                    "LineItemId": {
+                        "type": "string",
+                        "description": "The line item id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "ExtendedPrice": {
+                        "type": "number",
+                        "description": "The extended price.",
+                        "format": "decimal"
+                    },
+                    "DiscountedPrice": {
+                        "type": "number",
+                        "description": "The discounted price.",
+                        "format": "decimal"
+                    }
+                }
+            },
+            "CheckoutApiModel": {
+                "type": "object",
+                "properties": {
+                    "Cart": {
+                        "$ref": "#/components/schemas/CartApiModel"
+                    },
+                    "Totals": {
+                        "$ref": "#/components/schemas/TotalsModel"
+                    },
+                    "AvailableShippingMethods": {
+                        "type": "array",
+                        "description": "The available shipping methods per shipment.",
+                        "items": {
+                            "$ref": "#/components/schemas/ShippingMethodModel"
+                        }
+                    },
+                    "ValidationIssues": {
+                        "type": "array",
+                        "description": "The validation issues per line item.",
+                        "items": {
+                            "$ref": "#/components/schemas/LineItemValidationModel"
+                        }
+                    }
+                },
+                "description": "Represents the response data for cart operations."
+            },
+            "ShippingMethodModel": {
+                "type": "object",
+                "properties": {
+                    "ShipmentId": {
+                        "type": "string",
+                        "description": "The shipping id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "Id": {
+                        "type": "string",
+                        "description": "The id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "DisplayName": {
+                        "type": "string",
+                        "description": "The display name."
+                    },
+                    "Price": {
+                        "type": "number",
+                        "description": "The price.",
+                        "format": "decimal"
+                    }
+                },
+                "description": "Represents a shipping method."
+            },
+            "LineItemValidationModel": {
+                "type": "object",
+                "properties": {
+                    "ValidationIssues": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "ContentId": {
+                        "type": "string",
+                        "description": "The content id.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "Code": {
+                        "type": "string",
+                        "description": "The sku code."
+                    }
+                }
+            },
+            "ContentApiModel": {
+                "type": "object",
+                "properties": {
+                    "ContentLink": {
+                        "$ref": "#/components/schemas/ContentModelReference"
+                    },
+                    "Name": {
+                        "type": "string"
+                    },
+                    "Language": {
+                        "$ref": "#/components/schemas/LanguageModel"
+                    },
+                    "ExistingLanguages": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LanguageModel"
+                        }
+                    },
+                    "MasterLanguage": {
+                        "$ref": "#/components/schemas/LanguageModel"
+                    },
+                    "ContentType": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "ParentLink": {
+                        "$ref": "#/components/schemas/ContentModelReference"
+                    },
+                    "RouteSegment": {
+                        "type": "string"
+                    },
+                    "Url": {
+                        "type": "string"
+                    },
+                    "Changed": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "Created": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "StartPublish": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "StopPublish": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "Saved": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "Status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ContentModelReference": {
+                "type": "object",
+                "properties": {
+                    "Id": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "WorkId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "GuidValue": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "ProviderName": {
+                        "type": "string"
+                    },
+                    "Url": {
+                        "type": "string"
+                    },
+                    "Language": {
+                        "$ref": "#/components/schemas/LanguageModel"
+                    },
+                    "Expanded": {
+                        "$ref": "#/components/schemas/ContentApiModel"
+                    }
+                }
+            },
+            "LanguageModel": {
+                "type": "object",
+                "properties": {
+                    "DisplayName": {
+                        "type": "string"
+                    },
+                    "Name": {
+                        "type": "string"
+                    }
+                }
+            },
+            "IContentApiModel": {
+                "type": "object",
+                "properties": {
+                    "ContentLink": {
+                        "$ref": "#/components/schemas/ContentModelReference"
+                    },
+                    "Language": {
+                        "$ref": "#/components/schemas/LanguageModel"
+                    },
+                    "Name": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "Properties": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "object",
+                            "properties": {}
+                        },
+                        "readOnly": true
+                    }
+                }
+            },
+            "SearchRequest": {
+                "type": "object",
+                "properties": {
+                    "Query": {
+                        "type": "string",
+                        "description": "Optional Free text query string for a search request"
+                    },
+                    "Skip": {
+                        "type": "integer",
+                        "description": "Number of results to bypass in the response. For use with paginated results.",
+                        "format": "int32"
+                    },
+                    "Top": {
+                        "type": "integer",
+                        "description": "Number of results to retrieve in the response. For use with paginated results.",
+                        "format": "int32"
+                    },
+                    "Personalize": {
+                        "type": "boolean",
+                        "description": "Indicates whether the response should be personalized when sent back to the user"
+                    },
+                    "Filter": {
+                        "type": "string",
+                        "description": "Filter string based on OData syntax for filtering content"
+                    },
+                    "OrderBy": {
+                        "type": "string",
+                        "description": "Order By string for ordering returned search results"
+                    },
+                    "Expand": {
+                        "type": "string",
+                        "description": "Comma-separated list of properties to Expand, fetching content in the response"
+                    }
+                },
+                "description": "Represents a search request made to the Content Api"
+            },
+            "SearchResponse": {
+                "type": "object",
+                "properties": {
+                    "TotalMatching": {
+                        "type": "integer",
+                        "description": "Total number of matching results from the search request.  For use in calculating pagination on the client, this number may be bigger than the returned total of {EPiServer.ContentApi.Search.Internal.SearchResponse.Results}\r\nin a single request based on the provider {EPiServer.ContentApi.Search.Internal.SearchRequest.Top} value, as well as the {EPiServer.ContentApi.Search.ContentSearchApiOptions.MaximumSearchResults} configuration value.",
+                        "format": "int32"
+                    },
+                    "Results": {
+                        "type": "array",
+                        "description": "Search Results in the form of {EPiServer.ContentApi.Core.Serialization.Models.ContentApiModel} instances",
+                        "items": {
+                            "$ref": "#/components/schemas/ContentApiModel"
+                        }
+                    }
+                },
+                "description": "Represents a search response sent back from the Content Api"
+            },
+            "InventoryApiModel": {
+                "type": "object",
+                "properties": {
+                    "EntryCode": {
+                        "type": "string",
+                        "description": "The catalog entry code."
+                    },
+                    "WarehouseCode": {
+                        "type": "string",
+                        "description": "The warehouse's information."
+                    },
+                    "PurchaseAvailableQuantity": {
+                        "type": "number",
+                        "description": "The quantity of items available for purchase.",
+                        "format": "decimal"
+                    },
+                    "PurchaseRequestedQuantity": {
+                        "type": "number",
+                        "description": "The quantity of items requested for purchase and not yet completed.",
+                        "format": "decimal"
+                    },
+                    "PurchaseAvailable": {
+                        "type": "string",
+                        "description": "The purchase availability date for the item and warehouse, in UTC.",
+                        "format": "date-time"
+                    }
+                },
+                "description": "Represents inventory information for a single catalog entry at a single warehouse."
+            },
+            "MarketApiModel": {
+                "type": "object",
+                "properties": {
+                    "Id": {
+                        "type": "string",
+                        "description": "The id."
+                    },
+                    "Name": {
+                        "type": "string",
+                        "description": "The name."
+                    },
+                    "DefaultLanguage": {
+                        "type": "string",
+                        "description": "The default language."
+                    },
+                    "DefaultCurrency": {
+                        "type": "string",
+                        "description": "The default currency."
+                    },
+                    "Languages": {
+                        "type": "array",
+                        "description": "The languages.",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "Currencies": {
+                        "type": "array",
+                        "description": "The currencies.",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "Countries": {
+                        "type": "array",
+                        "description": "The countries.",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "description": "Represents market information."
+            },
+            "OrderInputModel": {
+                "required": [
+                    "Currency",
+                    "Market",
+                    "Name"
+                ],
+                "type": "object",
+                "properties": {
+                    "Name": {
+                        "type": "string",
+                        "description": "The order name."
+                    },
+                    "CustomerId": {
+                        "type": "string",
+                        "description": "The customer the order belongs to.",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "Market": {
+                        "type": "string",
+                        "description": "The market in which the order is valid."
+                    },
+                    "Currency": {
+                        "type": "string",
+                        "description": "The currency of the market in which the order is valid."
+                    },
+                    "Shipments": {
+                        "type": "array",
+                        "description": "The shipments.",
+                        "items": {
+                            "$ref": "#/components/schemas/ShipmentModel"
+                        }
+                    },
+                    "CouponCodes": {
+                        "type": "array",
+                        "description": "The coupon codes.",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "description": "Represents a cart."
+            },
+            "PricingApiModel": {
+                "type": "object",
+                "properties": {
+                    "EntryCode": {
+                        "type": "string",
+                        "description": "The entry code."
+                    },
+                    "Prices": {
+                        "type": "array",
+                        "description": "The prices.",
+                        "items": {
+                            "$ref": "#/components/schemas/PriceModel"
+                        }
+                    },
+                    "DiscountedPrices": {
+                        "type": "array",
+                        "description": "The discounted prices.",
+                        "items": {
+                            "$ref": "#/components/schemas/DiscountedPriceModel"
+                        }
+                    }
+                },
+                "description": "Represents pricing data for a sku"
+            },
+            "PriceModel": {
+                "type": "object",
+                "properties": {
+                    "Price": {
+                        "type": "number",
+                        "description": "The price.",
+                        "format": "decimal"
+                    },
+                    "PriceType": {
+                        "type": "string",
+                        "description": "The price type."
+                    },
+                    "PriceCode": {
+                        "type": "string",
+                        "description": "The price code."
+                    },
+                    "ValidFrom": {
+                        "type": "string",
+                        "description": "The valid from date and time.",
+                        "format": "date-time"
+                    },
+                    "ValidUntil": {
+                        "type": "string",
+                        "description": "The valid until date and time.",
+                        "format": "date-time"
+                    },
+                    "MinQuantity": {
+                        "type": "number",
+                        "description": "The minimum quantity.",
+                        "format": "decimal"
+                    }
+                },
+                "description": "Represents a price."
+            },
+            "DiscountedPriceModel": {
+                "type": "object",
+                "properties": {
+                    "Description": {
+                        "type": "string",
+                        "description": "The description of the discount."
+                    },
+                    "DiscountedPrice": {
+                        "type": "number",
+                        "description": "The discounted price.",
+                        "format": "decimal"
+                    },
+                    "DefaultPrice": {
+                        "type": "number",
+                        "description": "The default price that be used for calculating the discounted price.",
+                        "format": "decimal"
+                    }
+                },
+                "description": "Represents a discounted price."
+            },
+            "SiteDefinitionModel": {
+                "type": "object",
+                "properties": {
+                    "Name": {
+                        "type": "string"
+                    },
+                    "Id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "EditLocation": {
+                        "type": "string"
+                    },
+                    "ContentRoots": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/ContentModelReference"
+                        }
+                    },
+                    "Languages": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SiteDefinitionLanguageModel"
+                        }
+                    },
+                    "Hosts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/HostDefinitionModel"
+                        }
+                    }
+                }
+            },
+            "SiteDefinitionLanguageModel": {
+                "type": "object",
+                "properties": {
+                    "IsMasterLanguage": {
+                        "type": "boolean"
+                    },
+                    "UrlSegment": {
+                        "type": "string"
+                    },
+                    "Url": {
+                        "type": "string"
+                    },
+                    "DisplayName": {
+                        "type": "string"
+                    },
+                    "Name": {
+                        "type": "string"
+                    }
+                }
+            },
+            "HostDefinitionModel": {
+                "type": "object",
+                "properties": {
+                    "Name": {
+                        "type": "string"
+                    },
+                    "Type": {
+                        "type": "string"
+                    },
+                    "Language": {
+                        "$ref": "#/components/schemas/LanguageModel"
+                    }
+                }
+            },
+            "WarehouseApiModel": {
+                "type": "object",
+                "properties": {
+                    "Name": {
+                        "type": "string",
+                        "description": "Gets or sets the warehouse name."
+                    },
+                    "Modified": {
+                        "type": "string",
+                        "description": "Gets or sets the timestamp at which the warehouse record was most recently updated.",
+                        "format": "date-time"
+                    },
+                    "Code": {
+                        "type": "string",
+                        "description": "Gets or sets the code value."
+                    },
+                    "ContactInformation": {
+                        "$ref": "#/components/schemas/WarehouseContactInformationModel"
+                    },
+                    "IsFulfillmentCenter": {
+                        "type": "boolean",
+                        "description": "Indicates whether the warehouse is a fulfillment center. This means orders can be placed from this warehouse for outgoing shipments."
+                    },
+                    "IsPickupLocation": {
+                        "type": "boolean",
+                        "description": "Indicates whether the warehouse is a pick-up location. This means orders can be placed from this warehouse for in-store pickups."
+                    },
+                    "IsDeliveryLocation": {
+                        "type": "boolean",
+                        "description": "Indicates whether the warehouse is a delivery location. This means this warehouse can be used as a delivery location (i.e. for future in-store pickups)."
+                    }
+                }
+            },
+            "WarehouseContactInformationModel": {
+                "type": "object",
+                "properties": {
+                    "FirstName": {
+                        "type": "string",
+                        "description": "Gets or sets the contacts first name."
+                    },
+                    "LastName": {
+                        "type": "string",
+                        "description": "Gets or sets the contacts last name."
+                    },
+                    "Organization": {
+                        "type": "string",
+                        "description": "Gets or sets the contacts organization name."
+                    },
+                    "Line1": {
+                        "type": "string",
+                        "description": "Gets or sets the primary line of the contacts physical address."
+                    },
+                    "Line2": {
+                        "type": "string",
+                        "description": "Gets or sets the secondary line of the contacts physical address."
+                    },
+                    "City": {
+                        "type": "string",
+                        "description": "Gets or sets the city of the contacts physical address."
+                    },
+                    "State": {
+                        "type": "string",
+                        "description": "Gets or sets the state of the contacts physical address."
+                    },
+                    "CountryCode": {
+                        "type": "string",
+                        "description": "Gets or sets the country code of the contacts physical address."
+                    },
+                    "CountryName": {
+                        "type": "string",
+                        "description": "Gets or sets the country of the contacts physical address."
+                    },
+                    "PostalCode": {
+                        "type": "string",
+                        "description": "Gets or sets the postal code of the contacts physical address."
+                    },
+                    "RegionCode": {
+                        "type": "string",
+                        "description": "Gets or sets the region code of the contacts physical address."
+                    },
+                    "RegionName": {
+                        "type": "string",
+                        "description": "Gets or sets the region name of the contacts physical address."
+                    },
+                    "DaytimePhoneNumber": {
+                        "type": "string",
+                        "description": "Gets or sets the phone number at which the contact can be reached during regular work hours."
+                    },
+                    "EveningPhoneNumber": {
+                        "type": "string",
+                        "description": "Gets or sets the phone number at which the contact can be reached outside of regular work hours."
+                    },
+                    "FaxNumber": {
+                        "type": "string",
+                        "description": "Gets or sets the phone number at which the contact can be reached by fax."
+                    },
+                    "Email": {
+                        "type": "string",
+                        "description": "Gets or sets the contacts email address."
+                    }
+                }
+            }
+        }
+    },
+    "x-readme": {
+        "explorer-enabled": true,
+        "proxy-enabled": true
+    }
+}
